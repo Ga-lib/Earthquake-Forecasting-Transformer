@@ -1,0 +1,9 @@
+# Dependencies for Earthquake-Forecasting-Transformer.ipynb
+# Install with: pip install -r requirements.txt
+torch
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+jupyter
