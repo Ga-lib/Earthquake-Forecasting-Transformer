@@ -25,3 +25,11 @@ Language: Python,
 Deep Learning: PyTorch,
 Data Processing: Pandas, NumPy, Scikit-learn,
 Visualization: Matplotlib, Seaborn
+
+## 📊 Results (from the notebook)
+
+| Model | MAE | RMSE |
+|---|---|---|
+| Custom Transformer (PyTorch) | **0.3143** | **0.4122** |
+
+Errors are in Richter magnitude units on the validation set.
