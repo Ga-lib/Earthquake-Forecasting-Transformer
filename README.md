@@ -1,48 +1,42 @@
-# Seismic Magnitude Forecasting — Custom Transformer
-A Time Series Forecasting project using a custom Transformer architecture to predict earthquake magnitudes based on historical seismic data.
+# Earthquake Magnitude Forecasting with a Custom Transformer
 
+Predicts the Richter magnitude of the next earthquake from the 30 events before it, with a Transformer encoder built from scratch in PyTorch.
 
-🌍 Earthquake Time Series Forecasting with Transformers
-This project implements a Custom Transformer-based Model to forecast earthquake magnitudes. By analyzing sequences of historical seismic activity, the model learns to predict the Richter Magnitude of the next likely event.
-
-📊 Performance & Results
-Task: Next-step magnitude prediction.
-Input Window: 30 past seismic events.
-Model: Multi-head Attention Transformer (PyTorch implementation).
-Outcome: The model demonstrates the ability to generalize across different geographical areas (e.g., India, Turkey) and provides magnitude estimates that align closely with historical trends.
-
-📁 Dataset Information
-The model is trained on a cleaned seismic dataset.
-Features: * Numerical: Latitude, Longitude, Depth, Distance, and various magnitude scales (xm, md, mw, ms, mb).
-Categorical: Country, Area, Direction, and detailed time-based features (Year, Month, Day, Hour, Is_Weekend).
-
-Preprocessing: * Date-time feature engineering to extract cyclical patterns.
-MinMaxScaler for numerical stability.
-Label Encoding for categorical embeddings within the Transformer.
-
-🛠️ Tech Stack
-Language: Python,
-Deep Learning: PyTorch,
-Data Processing: Pandas, NumPy, Scikit-learn,
-Visualization: Matplotlib, Seaborn
-
-## 📊 Results (from the notebook)
+## Results
 
 | Model | MAE | RMSE |
 |---|---|---|
-| Custom Transformer (PyTorch) | **0.3143** | **0.4122** |
+| Custom Transformer encoder (PyTorch) | 0.31 | 0.41 |
 
-Errors are in Richter magnitude units on the validation set.
+Errors are in Richter magnitude units on the validation set. The dataset is small (1,000 events), so treat these as early results.
 
+## How it works
 
-## ▶️ Run it yourself
+1. **Features:**
+   - numbers: latitude, longitude, depth, distance and several magnitude scales (xm, md, mw, ms, mb), scaled with `MinMaxScaler`
+   - categories: country, area and direction, label-encoded and fed through learned embeddings
+   - time: year, month, day, hour and a weekend flag
+2. **Model:** embeddings and numeric features are projected to 256 dimensions, a positional encoding is added, then 2 Transformer encoder layers with 4 attention heads read the sequence. A linear head predicts the next magnitude.
+3. **Training:** up to 50 epochs with early stopping (patience 10). Training and validation loss curves are plotted in the notebook.
+
+## Tech stack
+
+Python, PyTorch, pandas, NumPy, scikit-learn, Matplotlib and Seaborn.
+
+## Run it yourself
 
 ```bash
 git clone https://github.com/Ga-lib/Earthquake-Forecasting-Transformer.git
 cd Earthquake-Forecasting-Transformer
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scriptsctivate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter notebook Earthquake-Forecasting-Transformer.ipynb
 ```
 
-The notebook was written in Google Colab: cells that mount Google Drive (`from google.colab import drive`) can be skipped locally, and the dataset path in the loading cell should point to your local copy. Training is much faster on a GPU, for example a free Google Colab runtime.
+The notebook was written in Google Colab. Skip the cells that mount Google Drive (`from google.colab import drive`) and point the loading cell at your own copy of the data.
+Training is much faster on a GPU.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
